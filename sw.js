@@ -1,6 +1,6 @@
 // First Episode service worker: makes the app open offline.
 // Bump VERSION whenever you change any file listed in CORE.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'first-episode-' + VERSION;
 const CORE = ['/', '/404.html', '/favicon.svg', '/manifest.webmanifest',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png'];

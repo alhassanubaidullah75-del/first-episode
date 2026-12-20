@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Episode anime matcher</title>
-<meta name="claude:search" content="A beginner's anime matchmaker: answer seven quick questions about your tastes, personality and time, and get ranked anime picks with reasons, a three-step starter path and a personal watchlist. It can be installed as an app on phones and computers and works offline. Includes a browsable catalogue of beginner-friendly films and series and a field guide to subs, dubs, genres and anime visual language. Styled like a red Japanese sunset poster with a torii gate and a passing train.">
+<meta name="claude:search" content="A beginner's anime matchmaker: answer seven quick questions about your tastes, personality and time, and get ranked anime picks with reasons, a three-step starter path, a personal watchlist and links to legal streaming services for every title. It can be installed as an app on phones and computers and works offline. Includes a browsable catalogue of beginner-friendly films and series and a field guide to subs, dubs, genres and anime visual language. Styled like a red Japanese sunset poster with a torii gate and a passing train.">
 <meta name="description" content="New to anime? Answer seven quick questions and get anime picks matched to your tastes, a three-step starter path, a watchlist and a beginner's field guide.">
 <meta name="theme-color" content="#d8352a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -109,7 +109,13 @@ nav a:hover{background:rgba(255,255,255,.15)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pct{color:#ff8b7f}}
 .like,.rsn{color:var(--mute)}
 .note{font-size:14px!important;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
-.acts{margin-top:auto;padding-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.watch{margin-top:auto;padding-top:12px;font-size:14px}
+.watch b{display:block;margin-bottom:6px}
+.watch div{display:flex;gap:6px;flex-wrap:wrap}
+.watch a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--soft);text-decoration:none;font-weight:700;border:1px solid var(--line)}
+.watch a:hover{border-color:var(--red)}
+.watch a.jw{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts{padding-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .acts button{border-color:var(--line);font-size:15px;padding:6px 12px}
 .acts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
@@ -248,6 +254,7 @@ footer p{max-width:80ch}
   <section><h3>Genre labels name an audience</h3><dl><dt>Shōnen</dt><dd>Teen boys: action and friendship (Demon Slayer)</dd><dt>Shōjo</dt><dd>Teen girls: romance and feelings (Fruits Basket)</dd><dt>Seinen</dt><dd>Adult men: Monster, Vinland Saga</dd><dt>Josei</dt><dd>Adult women: Nana, Chihayafuru</dd><dt>Isekai</dt><dd>Someone is transported to another world</dd><dt>Slice of life</dt><dd>Everyday moments, little plot</dd><dt>Mecha</dt><dd>Giant robots (Neon Genesis Evangelion)</dd></dl><p style="margin-top:10px">These are magazine categories, not rules about who may watch.</p></section>
   <section><h3>Notice who made it</h3><p>Following a director or studio is the fastest way to find more you'll love.</p><ul><li><b>Hayao Miyazaki / Studio Ghibli</b>: wonder, flight, nature</li><li><b>Makoto Shinkai</b>: glowing skies and longing (Your Name)</li><li><b>Satoshi Kon</b>: dreamlike editing (Perfect Blue)</li><li><b>Kyoto Animation</b>: delicate detail (Violet Evergarden)</li><li><b>Studio Trigger</b>: explosive energy (Edgerunners)</li></ul></section>
   <section><h3>Watch the opening, at least once</h3><p>Openings and endings are small music videos made for each show, and they often hide hints about the story. Fans collect them like albums. Skip them after a few episodes if you like.</p></section>
+  <section><h3>Downloading episodes, legally</h3><p>Every title has <b>Where to watch</b> links. <b>All services</b> opens JustWatch, which lists every legal service carrying that show in your country. To watch offline:</p><ul><li><b>Crunchyroll</b> and <b>Netflix</b> apps let you download episodes on phones and tablets, on their paid plans (on Crunchyroll, the higher tiers).</li><li><b>Buying</b> a digital copy (Apple TV, Google Play, Amazon) or a Blu-ray lets you keep it.</li><li>Unofficial download sites pay nothing to the animators, and often carry malware. Official copies keep studios making the shows you love.</li></ul></section>
   <section id="getapp"><h3>Get First Episode as an app</h3><dl><dt>Android</dt><dd>In Chrome, tap the menu (three dots), then <b>Install app</b> or <b>Add to Home screen</b>.</dd><dt>iPhone, iPad</dt><dd>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</dd><dt>Computer</dt><dd>In Chrome or Edge, click the install icon at the right of the address bar, or the menu, then <b>Install</b>.</dd></dl><p style="margin-top:10px">It gets its own icon, opens full screen and works offline. Your list stays on that device.</p></section>
   <section><h3>Where to watch</h3><p>Crunchyroll has the largest anime library. Netflix, Hulu, Prime Video and Disney+ each carry some. Studio Ghibli films stream on Max in the US and on Netflix in many other countries. Availability changes by country and month, so check a service like JustWatch before you start.</p></section>
  </div>
@@ -357,8 +364,13 @@ function poster(x){const k=Object.keys(x.v).sort((a,b)=>x.v[b]-x.v[a])[0];return
 function acts(x){const e=S.list[x.id];
  if(!e)return `<button data-add="${x.id}">Add to my list</button>`;
  return `<button data-seen="${x.id}" class="${e.s==='seen'?'on':''}" aria-pressed="${e.s==='seen'}">Watched</button><button data-rate="${x.id}" data-v="1" class="${e.r>0?'on':''}" aria-pressed="${e.r>0}">Loved it</button><button data-rate="${x.id}" data-v="-1" class="${e.r<0?'on':''}" aria-pressed="${e.r<0}">Not for me</button><button data-del="${x.id}">Remove</button>`}
+// Legal "where to watch" search links. Region comes from the browser's language setting.
+const REGION=(()=>{for(const l of (navigator.languages||[navigator.language||''])){const m=/-([a-z]{2})$/i.exec(l||'');if(m){const c=m[1].toLowerCase();return c==='gb'?'uk':c}}return 'us'})();
+function watch(x){const q=encodeURIComponent(x.t);
+ const L=[['jw','All services',`https://www.justwatch.com/${REGION}/search?q=${q}`],['','Crunchyroll',`https://www.crunchyroll.com/search?q=${q}`],['','Netflix',`https://www.netflix.com/search?q=${q}`],['','Buy or rent',`https://tv.apple.com/search?term=${q}`]];
+ return `<div class="watch"><b>Where to watch or download legally</b><div>${L.map(([c,l,u])=>`<a${c?` class="${c}"`:''} href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${l}: search for ${x.t.replace(/"/g,'&quot;')}">${l}</a>`).join('')}</div></div>`}
 function card(x,r){
- return `<article class="card">${poster(x)}<div class="cb">${r?`<p class="pct">${r.pct}% match</p>`:''}<p>${x.why}</p><p class="like">If you liked ${x.like}</p>${r&&r.top.length?`<p class="rsn">For your love of ${r.top.map(k=>WHY[k]).join(' and ')}.</p>`:''}${x.note?`<p class="note">Heads-up: ${x.note}</p>`:'<p class="note">Suitable for most ages</p>'}<div class="acts">${acts(x)}</div></div></article>`}
+ return `<article class="card">${poster(x)}<div class="cb">${r?`<p class="pct">${r.pct}% match</p>`:''}<p>${x.why}</p><p class="like">If you liked ${x.like}</p>${r&&r.top.length?`<p class="rsn">For your love of ${r.top.map(k=>WHY[k]).join(' and ')}.</p>`:''}${x.note?`<p class="note">Heads-up: ${x.note}</p>`:'<p class="note">Suitable for most ages</p>'}${watch(x)}<div class="acts">${acts(x)}</div></div></article>`}
 
 function renderQuiz(){
  const el=$('quiz');
@@ -414,7 +426,7 @@ document.addEventListener('click',e=>{
  commit()});
 document.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(c){S.f=c.dataset.chip;save();renderBrowse();$('c-'+S.f)?.focus()}});
 $('q').addEventListener('input',renderBrowse);
-addEventListener('claude:export',e=>e.detail.setRows('#all',A.map(x=>({Title:x.t,Year:x.y,Format:x.fmt,About:x.why,'If you liked':x.like,'Heads-up':x.note||'None','On my list':S.list[x.id]?(S.list[x.id].s==='seen'?'Watched':'To watch')+(S.list[x.id].r>0?', loved':S.list[x.id].r<0?', not for me':''):''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#all',A.map(x=>({Title:x.t,Year:x.y,Format:x.fmt,About:x.why,'If you liked':x.like,'Heads-up':x.note||'None','Where to watch':`https://www.justwatch.com/${REGION}/search?q=${encodeURIComponent(x.t)}`,'On my list':S.list[x.id]?(S.list[x.id].s==='seen'?'Watched':'To watch')+(S.list[x.id].r>0?', loved':S.list[x.id].r<0?', not for me':''):''}))));
 
 // Installable app: offline support and install button
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});

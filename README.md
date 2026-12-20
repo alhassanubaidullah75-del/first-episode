@@ -6,6 +6,7 @@ An anime matchmaker for people who have never watched anime, or never got into i
 - a three-step starter path (a film, a short series, a full season)
 - a tip for whatever has kept them away from anime
 - a watchlist where "Loved it" / "Not for me" ratings re-rank their matches (saved in the browser with localStorage)
+- "Where to watch" links on every title: JustWatch (all legal services in the visitor's country), Crunchyroll, Netflix and Apple TV (buy or rent)
 - a field guide: subs vs dubs, filler, visual shorthand, honorifics, genre labels, studios, where to watch
 
 It is a static site: plain HTML, CSS and JavaScript with no build step and no dependencies. Fonts load from Google Fonts.
