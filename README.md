@@ -17,6 +17,9 @@ It is a static site: plain HTML, CSS and JavaScript with no build step and no de
 | `index.html` | The whole app (markup, styles, catalogue data and script) |
 | `404.html` | Custom not-found page, used automatically by Vercel |
 | `favicon.svg` | Site icon |
+| `manifest.webmanifest` | App name, icons and colours, so browsers offer to install it |
+| `sw.js` | Service worker: lets the installed app open offline |
+| `icons/` | App icons for Android, iPhone and desktop |
 | `vercel.json` | Clean URLs and security headers (including a Content Security Policy) |
 | `package.json` | Optional helper scripts for local preview and deploying |
 
@@ -44,6 +47,20 @@ npm run deploy     # same as: npx vercel --prod
 ```
 
 The first run asks you to log in and link the project.
+
+## Installing it as an app
+
+First Episode is a Progressive Web App (PWA). Once it is deployed on an HTTPS address (Vercel does this for you), visitors can install it from the browser, with no app store needed:
+
+- **Android (Chrome):** tap the **Install app** button in the top bar, or menu (three dots) → **Install app** / **Add to Home screen**.
+- **iPhone / iPad (Safari):** tap **Share** → **Add to Home Screen**. The **Install app** button shows these steps.
+- **Windows, Mac, Linux, ChromeOS (Chrome or Edge):** click the install icon at the right end of the address bar, or menu → **Install First Episode**.
+
+The installed app gets its own icon, opens full screen without browser bars, and works offline. A watchlist is stored per device and per browser.
+
+**Updating:** when you change `index.html`, the installed app picks it up the next time it opens online. When you change any other cached file (icons, manifest), also bump `VERSION` in `sw.js`.
+
+**App stores (optional):** to list it on Google Play or the Microsoft Store, paste your Vercel URL into [PWABuilder](https://www.pwabuilder.com), which packages a PWA for each store. Apple's App Store generally needs a native wrapper and an Apple Developer account.
 
 ## Editing the catalogue
 

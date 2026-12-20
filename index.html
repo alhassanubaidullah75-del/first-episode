@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First Episode anime matcher</title>
-<meta name="claude:search" content="A beginner's anime matchmaker: answer seven quick questions about your tastes, personality and time, and get ranked anime picks with reasons, a three-step starter path and a personal watchlist. Includes a browsable catalogue of beginner-friendly films and series and a field guide to subs, dubs, genres and anime visual language. Styled like a red Japanese sunset poster with a torii gate and a passing train.">
+<meta name="claude:search" content="A beginner's anime matchmaker: answer seven quick questions about your tastes, personality and time, and get ranked anime picks with reasons, a three-step starter path and a personal watchlist. It can be installed as an app on phones and computers and works offline. Includes a browsable catalogue of beginner-friendly films and series and a field guide to subs, dubs, genres and anime visual language. Styled like a red Japanese sunset poster with a torii gate and a passing train.">
 <meta name="description" content="New to anime? Answer seven quick questions and get anime picks matched to your tastes, a three-step starter path, a watchlist and a beginner's field guide.">
 <meta name="theme-color" content="#d8352a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="First Episode">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:title" content="First Episode: find the anime you'll actually love">
 <meta property="og:description" content="Seven quick questions, matched anime picks with reasons, and a gentle starter path for complete beginners.">
@@ -45,6 +51,11 @@ header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)
 nav{display:flex;gap:4px;overflow-x:auto}
 nav a{flex:none;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
 nav a:hover{background:rgba(255,255,255,.15)}
+#install{flex:none;background:#fff;color:#d8352a;border-color:#fff;min-height:40px;padding:6px 14px}
+#install[hidden],#ihelp[hidden]{display:none}
+#ihelp{position:fixed;inset:auto 12px 12px;z-index:9;max-width:440px;margin-left:auto;background:var(--bg);color:var(--ink);border-radius:18px;padding:18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#ihelp ol{margin:6px 0 12px;padding-left:20px}
+@media(display-mode:standalone){#install,#getapp{display:none}}
 
 /* hero */
 #hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px)}
@@ -133,7 +144,8 @@ footer p{max-width:80ch}
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="#hero">First Episode</a>
-<nav aria-label="Sections"><a href="#hero">Quiz</a><a href="#match">Matches</a><a href="#browse">Browse</a><a href="#mylist">My list</a><a href="#guide">Guide</a></nav></div></header>
+<nav aria-label="Sections"><a href="#hero">Quiz</a><a href="#match">Matches</a><a href="#browse">Browse</a><a href="#mylist">My list</a><a href="#guide">Guide</a></nav><button id="install" hidden>Install app</button></div></header>
+<div id="ihelp" role="dialog" aria-labelledby="ihelp-t" hidden><h3 id="ihelp-t">Add First Episode to your home screen</h3><ol><li>Tap the <b>Share</b> button in Safari (the square with an arrow).</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. It opens like an app, even offline.</li></ol><button class="pri" id="ihelp-x">Got it</button></div>
 
 <section id="hero" class="band"><div class="wrap">
  <div>
@@ -236,6 +248,7 @@ footer p{max-width:80ch}
   <section><h3>Genre labels name an audience</h3><dl><dt>Shōnen</dt><dd>Teen boys: action and friendship (Demon Slayer)</dd><dt>Shōjo</dt><dd>Teen girls: romance and feelings (Fruits Basket)</dd><dt>Seinen</dt><dd>Adult men: Monster, Vinland Saga</dd><dt>Josei</dt><dd>Adult women: Nana, Chihayafuru</dd><dt>Isekai</dt><dd>Someone is transported to another world</dd><dt>Slice of life</dt><dd>Everyday moments, little plot</dd><dt>Mecha</dt><dd>Giant robots (Neon Genesis Evangelion)</dd></dl><p style="margin-top:10px">These are magazine categories, not rules about who may watch.</p></section>
   <section><h3>Notice who made it</h3><p>Following a director or studio is the fastest way to find more you'll love.</p><ul><li><b>Hayao Miyazaki / Studio Ghibli</b>: wonder, flight, nature</li><li><b>Makoto Shinkai</b>: glowing skies and longing (Your Name)</li><li><b>Satoshi Kon</b>: dreamlike editing (Perfect Blue)</li><li><b>Kyoto Animation</b>: delicate detail (Violet Evergarden)</li><li><b>Studio Trigger</b>: explosive energy (Edgerunners)</li></ul></section>
   <section><h3>Watch the opening, at least once</h3><p>Openings and endings are small music videos made for each show, and they often hide hints about the story. Fans collect them like albums. Skip them after a few episodes if you like.</p></section>
+  <section id="getapp"><h3>Get First Episode as an app</h3><dl><dt>Android</dt><dd>In Chrome, tap the menu (three dots), then <b>Install app</b> or <b>Add to Home screen</b>.</dd><dt>iPhone, iPad</dt><dd>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</dd><dt>Computer</dt><dd>In Chrome or Edge, click the install icon at the right of the address bar, or the menu, then <b>Install</b>.</dd></dl><p style="margin-top:10px">It gets its own icon, opens full screen and works offline. Your list stays on that device.</p></section>
   <section><h3>Where to watch</h3><p>Crunchyroll has the largest anime library. Netflix, Hulu, Prime Video and Disney+ each carry some. Studio Ghibli films stream on Max in the US and on Netflix in many other countries. Availability changes by country and month, so check a service like JustWatch before you start.</p></section>
  </div>
 </div></section>
@@ -402,6 +415,17 @@ document.addEventListener('click',e=>{
 document.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(c){S.f=c.dataset.chip;save();renderBrowse();$('c-'+S.f)?.focus()}});
 $('q').addEventListener('input',renderBrowse);
 addEventListener('claude:export',e=>e.detail.setRows('#all',A.map(x=>({Title:x.t,Year:x.y,Format:x.fmt,About:x.why,'If you liked':x.like,'Heads-up':x.note||'None','On my list':S.list[x.id]?(S.list[x.id].s==='seen'?'Watched':'To watch')+(S.list[x.id].r>0?', loved':S.list[x.id].r<0?', not for me':''):''}))));
+
+// Installable app: offline support and install button
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+let deferred=null;const ib=$('install'),ih=$('ihelp');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.hidden=false});
+addEventListener('appinstalled',()=>{deferred=null;ib.hidden=true});
+if(ios&&!standalone&&location.protocol==='https:')ib.hidden=false;
+ib.addEventListener('click',async()=>{if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;ib.hidden=true}else{ih.hidden=false;$('ihelp-x').focus()}});
+$('ihelp-x').addEventListener('click',()=>{ih.hidden=true;ib.focus()});
 
 const h=window.claude?.hot;
 h?.snapshot?.(()=>S);
