@@ -1,0 +1,10 @@
+{
+  "name": "first-episode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anime matchmaker for complete beginners: a quiz, matched picks, a starter path, a watchlist and a field guide.",
+  "scripts": {
+    "dev": "npx --yes serve@14 . -l 3000",
+    "deploy": "npx --yes vercel@latest --prod"
+  }
+}

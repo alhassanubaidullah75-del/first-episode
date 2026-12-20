@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Episode anime matcher</title>
+<meta name="claude:search" content="A beginner's anime matchmaker: answer seven quick questions about your tastes, personality and time, and get ranked anime picks with reasons, a three-step starter path and a personal watchlist. Includes a browsable catalogue of beginner-friendly films and series and a field guide to subs, dubs, genres and anime visual language. Styled like a red Japanese sunset poster with a torii gate and a passing train.">
+<meta name="description" content="New to anime? Answer seven quick questions and get anime picks matched to your tastes, a three-step starter path, a watchlist and a beginner's field guide.">
+<meta name="theme-color" content="#d8352a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="First Episode: find the anime you'll actually love">
+<meta property="og:description" content="Seven quick questions, matched anime picks with reasons, and a gentle starter path for complete beginners.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1b1416,#f4eeee);--mute:light-dark(#5e5154,#bfb1b4);
+--soft:light-dark(#f7efed,#1f181a);--line:light-dark(#e6d8d5,#3a2e31);
+--red:light-dark(#d8352a,#8f1f19);--red2:light-dark(#b82a21,#6e1712);--sun:#ffd23f;--night:#1b1416}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.post b,.big{font-family:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;font-weight:400;line-height:1.05}
+h1{font-size:clamp(34px,5vw,52px);margin:0 0 12px}
+h2{font-size:clamp(30px,4vw,44px);margin:0 0 10px}
+h3{font-size:20px;margin:0 0 6px;line-height:1.2}
+p{margin:0 0 10px}
+a{color:inherit}
+button,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid currentColor;background:transparent;color:inherit;padding:8px 16px;font-weight:700}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;max-width:62ch;color:var(--mute)}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;border-bottom:1px solid rgba(0,0,0,.15)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{font-size:20px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:10px}
+nav a:hover{background:rgba(255,255,255,.15)}
+
+/* hero */
+#hero{background:var(--red);color:#fff;padding-top:clamp(20px,3vw,40px)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#hero .lead{color:#ffe4df}
+#scene{width:100%;height:auto;display:block}
+@media(max-width:820px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#art{order:-1;max-width:520px;margin:0 auto}#scene{max-height:260px}}
+.quiz{background:var(--bg);color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:0 18px 0 -6px var(--red2)}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.prog i{flex:1;height:8px;border-radius:8px;background:var(--soft);overflow:hidden}
+.prog i b{display:block;height:100%;background:var(--red);border-radius:8px;transition:width .3s}
+.qt{font-size:22px;font-weight:700;line-height:1.25;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opts.multi{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.opt{text-align:left;border:2px solid var(--line);background:var(--soft);font-weight:400;padding:10px 14px}
+.opt:hover{border-color:var(--red)}
+.opt[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff;font-weight:700}
+.qnav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.ghost{border-color:var(--line)}
+
+/* results */
+#match{background:var(--bg)}
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:32px;align-items:start;margin-bottom:28px}
+@media(max-width:820px){.mhead{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;font-size:14px;background:var(--sun);color:#1b1416;border-radius:8px;padding:2px 10px;font-weight:700;margin-bottom:10px}
+.tip{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:12px}
+.tip b{display:block;margin-bottom:4px}
+.bars{display:grid;gap:8px;background:var(--soft);border-radius:16px;padding:16px 18px}
+.bars h3{font-size:17px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar i{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:6px}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:8px 0 36px;border-radius:18px;overflow:hidden;background:var(--night);color:#fff}
+.path div{padding:18px 20px;border-right:1px solid #3a2e31}
+.path div:last-child{border-right:0}
+.path small{display:block;color:var(--sun);font-weight:700;font-size:14px}
+.path b{display:block;font-family:"Dela Gothic One",system-ui,sans-serif;font-weight:400;font-size:21px;line-height:1.15;margin:4px 0}
+.path span{font-size:14px;color:#d8cacd}
+@media(max-width:700px){.path{grid-template-columns:minmax(0,1fr)}.path div{border-right:0;border-bottom:1px solid #3a2e31}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.post{position:relative;overflow:hidden;background:var(--c);color:var(--t);padding:16px 18px 18px;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end}
+.post::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.2)}
+.post b{font-size:23px;position:relative}
+.post span{font-size:14px;position:relative;font-weight:700;opacity:.9}
+.cb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.cb p{font-size:15px}
+.pct{font-weight:700;color:var(--red)}
+:root[data-theme=dark] .pct{color:#ff8b7f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pct{color:#ff8b7f}}
+.like,.rsn{color:var(--mute)}
+.note{font-size:14px!important;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+.acts{margin-top:auto;padding-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.acts button{border-color:var(--line);font-size:15px;padding:6px 12px}
+.acts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* browse */
+#browse{background:var(--soft)}
+#browse .card{background:var(--bg)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 22px}
+#q{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;flex:1 1 220px;max-width:340px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--bg);font-weight:400;padding:6px 12px;border-radius:999px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+
+/* list */
+.empty{border:2px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mute)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 20px}
+.stats div{font-size:14px;color:var(--mute)}
+.stats .big{display:block;font-size:36px;color:var(--ink)}
+
+/* guide */
+#guide{background:var(--night);color:#f4eeee}
+#guide .lead{color:#cdbfc2}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:22px}
+.gg section{background:#271e21;border-radius:18px;padding:20px}
+.gg h3{color:var(--sun)}
+.gg p,.gg li{font-size:15px;color:#e2d6d8}
+.gg ul{margin:0;padding-left:18px}
+.gg dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.gg dt{font-weight:700;color:#fff}.gg dd{margin:0;color:#e2d6d8}
+footer{background:var(--night);color:#bfb1b4;font-size:14px;border-top:1px solid #3a2e31}
+footer p{max-width:80ch}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#hero">First Episode</a>
+<nav aria-label="Sections"><a href="#hero">Quiz</a><a href="#match">Matches</a><a href="#browse">Browse</a><a href="#mylist">My list</a><a href="#guide">Guide</a></nav></div></header>
+
+<section id="hero" class="band"><div class="wrap">
+ <div>
+  <h1>Find the anime you'll actually love</h1>
+  <p class="lead">Seven quick questions about what you enjoy, who you are and how much time you have. You get picks with reasons, a gentle three-step starter path and a guide to watching like a fan.</p>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+ </div>
+ <div id="art">
+ <svg id="scene" viewBox="0 0 600 520" role="img" aria-label="A sunset over red hills with a torii gate and a train crossing a viaduct">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2493c"/><stop offset="1" stop-color="#f27b4f"/></linearGradient>
+   <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+   <clipPath id="frame"><rect x="0" y="0" width="600" height="520" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+   <rect width="600" height="520" fill="url(#sky)"/>
+   <circle cx="380" cy="210" r="120" fill="url(#sun)"/>
+   <g fill="#fff" opacity=".35"><rect x="40" y="90" width="150" height="10" rx="5"/><rect x="80" y="110" width="110" height="8" rx="4"/><rect x="420" y="70" width="140" height="9" rx="4.5"/></g>
+   <path d="M0 300 C90 250 170 260 250 290 S420 250 600 280 V520 H0Z" fill="#c9372c"/>
+   <path d="M0 300 C90 250 170 260 250 290 S420 250 600 280" fill="none" stroke="#f08a63" stroke-width="3"/>
+   <path d="M0 360 C120 320 220 330 320 350 S500 320 600 340 V520 H0Z" fill="#a52a20"/>
+   <path d="M0 360 C120 320 220 330 320 350 S500 320 600 340" fill="none" stroke="#d8553d" stroke-width="3"/>
+   <!-- torii -->
+   <g transform="translate(120 255)">
+    <ellipse cx="45" cy="96" rx="62" ry="7" fill="#7d1d16"/>
+    <path d="M-12 8 Q45 -6 102 8 L104 18 Q45 6 -14 18Z" fill="#1b1416"/>
+    <rect x="-2" y="28" width="94" height="9" fill="#1b1416"/>
+    <rect x="12" y="16" width="10" height="80" fill="#1b1416"/>
+    <rect x="68" y="16" width="10" height="80" fill="#1b1416"/>
+    <rect x="40" y="18" width="8" height="12" fill="#1b1416"/>
+    <rect x="12" y="16" width="3" height="80" fill="#f08a63" opacity=".6"/>
+   </g>
+   <!-- viaduct -->
+   <rect x="0" y="392" width="600" height="14" fill="#1b1416"/>
+   <g fill="#1b1416">
+    <path d="M0 406 H600 V520 H0Z"/>
+   </g>
+   <g fill="#a52a20">
+    <path d="M30 520 V470 a40 40 0 0 1 80 0 V520Z"/><path d="M160 520 V470 a40 40 0 0 1 80 0 V520Z"/><path d="M290 520 V470 a40 40 0 0 1 80 0 V520Z"/><path d="M420 520 V470 a40 40 0 0 1 80 0 V520Z"/><path d="M550 520 V470 a40 40 0 0 1 80 0 V520Z"/>
+   </g>
+   <!-- train -->
+   <g transform="translate(150 344)">
+    <path d="M0 8 Q0 0 8 0 H300 Q338 0 352 30 L356 48 H0Z" fill="#f7efed"/>
+    <path d="M0 36 H356 V48 H0Z" fill="#1aa3b8"/>
+    <path d="M300 0 Q338 0 352 30 H316 Q312 10 300 8Z" fill="#1b1416"/>
+    <g fill="#ffd23f"><rect x="14" y="10" width="34" height="18" rx="4"/><rect x="58" y="10" width="34" height="18" rx="4"/><rect x="102" y="10" width="34" height="18" rx="4"/><rect x="160" y="10" width="34" height="18" rx="4"/><rect x="204" y="10" width="34" height="18" rx="4"/><rect x="248" y="10" width="34" height="18" rx="4"/></g>
+    <rect x="146" y="2" width="4" height="46" fill="#cbbab6"/>
+    <rect x="0" y="44" width="356" height="4" fill="#cbbab6"/>
+   </g>
+   <!-- power pole and wires -->
+   <g stroke="#1b1416" fill="none">
+    <path d="M520 120 V392" stroke-width="8"/>
+    <path d="M496 150 H544 M502 172 H538" stroke-width="5"/>
+    <path d="M-10 190 Q260 240 496 150 M-10 210 Q260 262 502 172" stroke-width="2"/>
+    <path d="M544 150 Q575 160 610 150" stroke-width="2"/>
+   </g>
+   <g fill="#1b1416"><path d="M230 120 q8 -8 16 0 q8 -8 16 0 q-8 -3 -16 3 q-8 -6 -16 -3Z"/><path d="M280 96 q6 -6 12 0 q6 -6 12 0 q-6 -2 -12 2 q-6 -4 -12 -2Z"/></g>
+  </g>
+ </svg>
+ </div>
+</div></section>
+
+<section id="match" class="band"><div class="wrap">
+ <div class="mhead">
+  <div id="mintro"></div>
+  <div class="bars" id="bars"></div>
+ </div>
+ <h3>Your starter path</h3>
+ <div class="path" id="path"></div>
+ <h2>Your top matches</h2>
+ <div class="grid" id="top"></div>
+</div></section>
+
+<section id="browse" class="band"><div class="wrap">
+ <h2>Browse beginner-friendly picks</h2>
+ <p class="lead">Every title here works without prior anime knowledge. Filter by mood, length or intensity.</p>
+ <div class="tools">
+  <input id="q" type="search" placeholder="Search titles or films you like" aria-label="Search the catalogue">
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="grid" id="all"></div>
+</div></section>
+
+<section id="mylist" class="band"><div class="wrap">
+ <h2>My list</h2>
+ <p class="lead">Save picks, mark what you've watched and say whether you loved it. Your ratings reshape your matches. Saved in this browser only.</p>
+ <div class="stats" id="stats"></div>
+ <div id="list"></div>
+</div></section>
+
+<section id="guide" class="band"><div class="wrap">
+ <h2>A beginner's field guide</h2>
+ <p class="lead">The things fans know without thinking, so nothing in your first few shows feels strange.</p>
+ <div class="gg">
+  <section><h3>Sub or dub: both count</h3><p>Subtitles keep the original Japanese voice acting; dubs let you watch the art instead of reading. Modern English dubs are often excellent. Try the first episode both ways and keep whichever you forget you're using.</p></section>
+  <section><h3>Give a series three episodes</h3><p>Many shows spend episode one setting up their world. If you aren't curious by episode three, drop it without guilt. There are hundreds of others.</p></section>
+  <section><h3>Seasons, cours and filler</h3><ul><li>A <b>cour</b> is a TV quarter, about 12 or 13 episodes. Most seasons are one or two cours.</li><li><b>Filler</b> is material not from the original manga in long-running shows. Fan-made filler lists tell you what to skip.</li><li><b>OVA</b> means bonus episodes released outside the TV run.</li><li>Some films continue a series, such as Demon Slayer: Mugen Train after season one. Check watch order first.</li></ul></section>
+  <section><h3>Read the visual shorthand</h3><dl><dt>Sweat drop</dt><dd>Awkwardness or embarrassment</dd><dt>Cross-shaped vein</dt><dd>Anger, played for comedy</dd><dt>Blush lines</dt><dd>Flustered, usually romantic</dd><dt>Chibi</dt><dd>Characters turn small and cartoonish for a comic beat</dd><dt>Speed lines</dt><dd>The moment is intense</dd><dt>Big eyes</dt><dd>A tradition from manga pioneer Osamu Tezuka, partly inspired by Disney, to show emotion clearly</dd></dl></section>
+  <section><h3>Words you'll hear</h3><dl><dt>-san</dt><dd>Polite, like Mr or Ms</dd><dt>-kun</dt><dd>Boys or juniors, friendly</dd><dt>-chan</dt><dd>Cute, close, or children</dd><dt>Senpai</dt><dd>Someone senior at school or work</dd><dt>Sensei</dt><dd>Teacher, doctor or master</dd><dt>Itadakimasu</dt><dd>Said before eating</dd><dt>Nakama</dt><dd>Comrades, found family</dd></dl></section>
+  <section><h3>Genre labels name an audience</h3><dl><dt>Shōnen</dt><dd>Teen boys: action and friendship (Demon Slayer)</dd><dt>Shōjo</dt><dd>Teen girls: romance and feelings (Fruits Basket)</dd><dt>Seinen</dt><dd>Adult men: Monster, Vinland Saga</dd><dt>Josei</dt><dd>Adult women: Nana, Chihayafuru</dd><dt>Isekai</dt><dd>Someone is transported to another world</dd><dt>Slice of life</dt><dd>Everyday moments, little plot</dd><dt>Mecha</dt><dd>Giant robots (Neon Genesis Evangelion)</dd></dl><p style="margin-top:10px">These are magazine categories, not rules about who may watch.</p></section>
+  <section><h3>Notice who made it</h3><p>Following a director or studio is the fastest way to find more you'll love.</p><ul><li><b>Hayao Miyazaki / Studio Ghibli</b>: wonder, flight, nature</li><li><b>Makoto Shinkai</b>: glowing skies and longing (Your Name)</li><li><b>Satoshi Kon</b>: dreamlike editing (Perfect Blue)</li><li><b>Kyoto Animation</b>: delicate detail (Violet Evergarden)</li><li><b>Studio Trigger</b>: explosive energy (Edgerunners)</li></ul></section>
+  <section><h3>Watch the opening, at least once</h3><p>Openings and endings are small music videos made for each show, and they often hide hints about the story. Fans collect them like albums. Skip them after a few episodes if you like.</p></section>
+  <section><h3>Where to watch</h3><p>Crunchyroll has the largest anime library. Netflix, Hulu, Prime Video and Disney+ each carry some. Studio Ghibli films stream on Max in the US and on Netflix in many other countries. Availability changes by country and month, so check a service like JustWatch before you start.</p></section>
+ </div>
+</div></section>
+<footer class="band"><div class="wrap"><p>Episode counts, years and content notes are a general guide and can differ between releases and regions. Match scores come from your quiz answers and ratings, not from anyone else's data.</p></div></footer>
+
+<script>
+{
+const D={a:'Big action',m:'Mystery & mind games',h:'Emotional drama',l:'Comedy',c:'Calm & cozy',w:'Imaginative worlds',f:'Sci-fi ideas',r:'Romance',g:'Dark & mature',d:'Underdogs & craft'};
+const WHY={a:'big action',m:'mysteries and mind games',h:'emotional stories',l:'comedy',c:'calm, cozy vibes',w:'imaginative worlds',f:'sci-fi ideas',r:'romance',g:'dark, grown-up drama',d:'underdogs who work hard'};
+const COL={a:'#e8452c',m:'#3348c8',h:'#c23b74',l:'#f0b400',c:'#b07a45',w:'#13889b',f:'#5a46c8',r:'#f28aa8',g:'#3a2f33',d:'#f07b1f'};
+const DARKTXT='lrd';
+const LEN=['','a film','a short series','one season','a long series'];
+const parse=s=>{const o={};s.replace(/([a-z])(\d)/g,(_,k,n)=>{o[k]=+n});return o};
+const add=(p,v,w)=>{for(const k in v)p[k]=(p[k]||0)+v[k]*w};
+
+const A=[
+['spirited','Spirited Away',2001,'Film · 2 h 5 min',1,1,'w3h2c1','A girl stranded in a spirit world takes a job in a bathhouse for gods to save her parents. Pure imagination with a clear story: the classic first anime.','Alice in Wonderland, Coraline',''],
+['totoro','My Neighbor Totoro',1988,'Film · 1 h 26 min',1,1,'c3w2h2','Two sisters move to the countryside and befriend a giant forest spirit. Gentle and warm, with almost no villains.','Winnie-the-Pooh, Paddington',''],
+['mononoke','Princess Mononoke',1997,'Film · 2 h 14 min',1,2,'w3a2g2h1','A cursed prince is caught in a war between forest gods and an iron-making town. Epic fantasy where nobody is simply evil.','The Lord of the Rings, Avatar','Battle violence'],
+['yourname','Your Name',2016,'Film · 1 h 46 min',1,1,'r3w2h2f1','Two teenagers who have never met start waking up in each other\'s bodies. Funny, then heartbreaking, then beautiful.','Before Sunrise, Eternal Sunshine of the Spotless Mind',''],
+['silentvoice','A Silent Voice',2016,'Film · 2 h 10 min',1,2,'h3r1','A former bully tries to make amends with the deaf girl he tormented in primary school. Honest about guilt and loneliness.','The Perks of Being a Wallflower, Wonder','Bullying, a suicide attempt'],
+['wolf','Wolf Children',2012,'Film · 1 h 57 min',1,1,'h3c2w1','A young widow raises two children who can turn into wolves. A quiet, moving film about parenthood.','Boyhood, Little Women',''],
+['ghost','Ghost in the Shell',1995,'Film · 1 h 23 min',1,2,'f3m2a2','A cyborg agent hunts a hacker who can hijack people\'s minds. A direct influence on The Matrix.','The Matrix, Blade Runner','Violence, brief nudity'],
+['akira','Akira',1988,'Film · 2 h 4 min',1,3,'f3a3g2','Biker gangs, psychic powers and a collapsing Neo-Tokyo. Hand-drawn spectacle that changed animation worldwide.','Blade Runner, Chronicle','Strong violence'],
+['perfectblue','Perfect Blue',1997,'Film · 1 h 21 min',1,3,'m3g3','A pop idol turned actress loses her grip on what is real while a stalker closes in. A razor-sharp psychological thriller.','Black Swan, Psycho','Mature: violence, sexual content'],
+['bebop','Cowboy Bebop',1998,'Series · 26 eps',3,2,'f2a2l1g1m1','Broke bounty hunters drift through space to a jazz soundtrack. Mostly standalone episodes, so it is easy to dip into.','Firefly, Guardians of the Galaxy','Gun violence'],
+['fmab','Fullmetal Alchemist: Brotherhood',2009,'Series · 64 eps',4,2,'a3w2h2m1','Two brothers pay a terrible price for breaking alchemy\'s rules, then fight to set it right. A complete, satisfying epic.','Harry Potter, Avatar: The Last Airbender','Some violence'],
+['deathnote','Death Note',2006,'Series · 37 eps',4,2,'m3g2','A student finds a notebook that kills anyone whose name he writes in it, and a genius detective comes for him.','Breaking Bad, Sherlock','Dark themes, violence'],
+['aot','Attack on Titan',2013,'Series · about 90 eps',4,3,'a3g3m2','Humanity hides behind walls from man-eating giants, and the truth outside is worse. Gripping and very dark.','Game of Thrones, The Walking Dead','Graphic violence, gore'],
+['demon','Demon Slayer',2019,'Series · 26 eps (S1)',3,2,'a3h2w1','A kind boy hunts demons to cure his little sister, who has become one. Some of the most beautiful fight animation made.','The Witcher, Marvel films','Violence, gore'],
+['jjk','Jujutsu Kaisen',2020,'Series · 24 eps (S1)',3,3,'a3l1g2','A student swallows a cursed finger and joins sorcerers who fight curses. Fast, stylish and funny between fights.','Doctor Strange, Supernatural','Graphic violence'],
+['haikyu','Haikyu!!',2014,'Series · 25 eps (S1)',3,1,'d3l2h2','A short kid with a huge jump joins a high-school volleyball team. Sports anime at its most joyful.','Ted Lasso, Friday Night Lights',''],
+['runwind','Run with the Wind',2018,'Series · 23 eps',3,1,'d3h2c1','Ten mismatched college students train for Japan\'s most famous relay race. Grounded, warm and stirring.','Cool Runnings, Chariots of Fire',''],
+['pingpong','Ping Pong the Animation',2014,'Series · 11 eps',2,1,'d3h2','Two childhood friends, one table-tennis gift, very different hungers. Rough, unusual art with a big heart.','Whiplash, Moneyball',''],
+['spy','Spy x Family',2022,'Series · 25 eps (S1)',3,1,'l3a1h2','A spy fakes a family for a mission. His wife is secretly an assassin and his adopted daughter reads minds. Pure fun.','Mr. & Mrs. Smith, The Incredibles',''],
+['frieren','Frieren: Beyond Journey\'s End',2023,'Series · 28 eps',3,1,'w3h3c2','An elf who outlived her heroic party learns, decades late, what her friends meant to her. Fantasy about time and memory.','The Lord of the Rings, Up',''],
+['mob','Mob Psycho 100',2016,'Series · 12 eps (S1)',2,2,'l2a3h2','The most powerful psychic alive just wants to be a normal kid. Wild animation with a kind message.','Stranger Things, Spider-Man','Cartoon violence'],
+['opm','One Punch Man',2015,'Series · 12 eps (S1)',2,2,'l3a3','A hero who wins every fight with one punch is bored out of his mind. A superhero parody with real spectacle.','Deadpool, The Boys (much lighter)','Violence'],
+['violet','Violet Evergarden',2018,'Series · 13 eps',2,1,'h3r1','A former child soldier becomes a letter writer and slowly learns what "I love you" means. Bring tissues.','Atonement, The Book Thief','War themes'],
+['steins','Steins;Gate',2011,'Series · 24 eps',3,2,'f3m3h1l1','A self-styled mad scientist accidentally invents a way to text the past. Slow first episodes, then unforgettable.','Back to the Future, Primer','Some violence'],
+['psycho','Psycho-Pass',2012,'Series · 22 eps',3,3,'f3m2g2','Police in a future where a system scans your mind and judges guilt before any crime. Sharp cyberpunk.','Minority Report, Black Mirror','Graphic violence'],
+['erased','Erased',2016,'Series · 12 eps',2,2,'m3h2','A man is thrown back into his childhood, weeks before a classmate\'s murder, with one chance to stop it.','Stranger Things, The Butterfly Effect','Child abuse and murder themes'],
+['monster','Monster',2004,'Series · 74 eps',4,2,'m3g2h1','A surgeon saves a boy\'s life, then learns the boy grew up into a killer. A slow-burn thriller set in Germany.','True Detective, The Silence of the Lambs','Violence, dark themes'],
+['lion','March Comes in Like a Lion',2016,'Series · 22 eps (S1)',3,1,'h3c2d2','A lonely teenage shogi pro finds a second family in three sisters across the river. Quietly healing.','The Queen\'s Gambit, Good Will Hunting','Depression themes'],
+['kaguya','Kaguya-sama: Love Is War',2019,'Series · 12 eps (S1)',2,1,'l3r3','Two genius student-council leaders are in love and refuse to confess first. Romance as a battle of wits.','Pride and Prejudice, Brooklyn Nine-Nine',''],
+['toradora','Toradora!',2008,'Series · 25 eps',3,1,'r3l2h2','A gentle boy with a scary face and a tiny girl with a fierce temper team up to win their crushes.','10 Things I Hate About You, Gilmore Girls',''],
+['barakamon','Barakamon',2014,'Series · 12 eps',2,1,'c3l2h1','A city calligrapher is sent to a small island and adopted by its children. Sunny and funny.','Doc Martin, Schitt\'s Creek',''],
+['yurucamp','Laid-Back Camp',2018,'Series · 12 eps',2,1,'c3l1','Friends go camping in winter and cook noodles by Mount Fuji. Anime as a warm bath.','The Great British Bake Off, slow travel shows',''],
+['edgerunners','Cyberpunk: Edgerunners',2022,'Series · 10 eps',2,3,'f3a3g3r1','A street kid gets cyber-upgraded and joins mercenaries in Night City. Explosive, tragic, for adults only.','Blade Runner 2049, Mad Max: Fury Road','Mature: graphic violence, nudity'],
+['vinland','Vinland Saga',2019,'Series · 24 eps (S1)',3,3,'a2g3h2','A boy raised among Vikings lives only for revenge, until the story asks what a true warrior is.','Vikings, Gladiator','Graphic violence'],
+['dungeon','Delicious in Dungeon',2024,'Series · 24 eps',3,1,'w3l2c2','Broke adventurers cook the monsters they fight to survive a dungeon. Fantasy quest meets food show.','Dungeons & Dragons, Chef\'s Table',''],
+['blueperiod','Blue Period',2021,'Series · 12 eps',2,1,'d3h2','A popular student bored of everything discovers painting and aims for Japan\'s toughest art school.','Dead Poets Society, Whiplash',''],
+['bocchi','Bocchi the Rock!',2022,'Series · 12 eps',2,1,'l3h2d1','A painfully shy girl who shreds guitar alone in her room gets dragged into a band. Hilarious and kind.','School of Rock, Sing Street',''],
+['apothecary','The Apothecary Diaries',2023,'Series · 24 eps (S1)',3,1,'m3l1r1','A sharp-tongued herbalist solves poisonings inside an imperial palace. A detective story in silk robes.','Sherlock, Bridgerton','Some violence'],
+['oddtaxi','Odd Taxi',2021,'Series · 13 eps',2,2,'m3l2','A walrus taxi driver\'s passengers all connect to a missing-girl case. Looks cute, plays like a crime novel.','Fargo, Pulp Fiction (gentler)','Violence']
+].map(([id,t,y,fmt,len,int,dm,why,like,note])=>({id,t,y,fmt,len,int,v:parse(dm),why,like,note}));
+const byId=Object.fromEntries(A.map(x=>[x.id,x]));
+
+const Q=[
+ {q:'Pick your ideal Friday night.',o:[['Out with friends, loud and fun','a1l2'],['A twisty thriller under a blanket','m2g1'],['A film that makes me cry','h2r1'],['Tea, a book, total calm','c2'],['Lost in a different world','w2f1']]},
+ {q:'Which of these have you enjoyed? Pick any.',multi:1,o:[['Harry Potter or The Lord of the Rings','w2a1'],['Breaking Bad or Sherlock','m2g1'],['The Office or Brooklyn Nine-Nine','l2'],['Pixar films','h1w1c1'],['Star Wars or Blade Runner','f2a1'],['Marvel films','a2l1'],['Romantic comedies','r2l1'],['Rocky or Ted Lasso','d2h1'],['Bake Off and cozy shows','c2'],['Game of Thrones','g2a1']]},
+ {q:'At the end of a story, you want to feel…',o:[['My heart still racing','a2'],['Moved, maybe in tears','h2r1'],['Still laughing','l2'],['Calm and content','c2'],['Mind blown','m1f2']]},
+ {q:'Which sounds most like you?',o:[['The thinker: puzzles and big ideas','m2f1'],['The dreamer: imagination and feelings','w2r1'],['The doer: I like to push myself','d2a1'],['The carer: people matter most','h2c1'],['The joker: life is better light','l2']]},
+ {q:'How much time do you want to give your first anime?',key:'len',o:[['One evening: a film',1],['A weekend: up to 13 episodes',2],['A few weeks: a full season',3],['I\'m in for something long',4]]},
+ {q:'How do you feel about violence and dark themes?',key:'int',o:[['Keep it gentle',1],['Some is fine',2],['Anything goes if the story is good',3]]},
+ {q:'What has kept you away from anime so far?',key:'why',o:[['I thought it was for kids','kids'],['The art style puts me off','art'],['It looks endless. Where do I start?','long'],['I don\'t like reading subtitles','subs'],['It just never came up','none']]}
+];
+const TIP={
+ kids:['Anime is a medium, not a genre','Japan animates stories for every age, from Totoro for toddlers to Monster for adults. Plenty on your list was written for grown-ups first.'],
+ art:['Start with a film','Ghibli, Makoto Shinkai and Satoshi Kon look closest to the films you already know. The big eyes are a tool for showing feeling, and stop registering within an episode.'],
+ long:['You never need 500 episodes','Your path starts with a film or a short series that has a real ending. Long shows can wait until you\'re hooked.'],
+ subs:['Turn on the dub','Most popular titles have English dubs, and many are excellent. Switch the audio language in your streaming app\'s settings.'],
+ none:['No baggage, perfect','Start with step one of your path tonight and see how it feels.']
+};
+const SAMPLE={answers:[4,[0,3,2],1,1,1,1,4]};
+const CHIPS=[['all','All'],['film','Films'],['short','Up to 13 eps'],['gentle','Gentle'],...Object.keys(D).map(k=>[k,D[k]])];
+
+const KEY='first-episode-v1';
+let S={step:0,answers:[],list:{},f:'all'};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const done=()=>S.step>=Q.length;
+
+function ans(){return done()?S.answers:SAMPLE.answers}
+function settings(){const a=ans(),g=k=>{const i=Q.findIndex(q=>q.key===k);return a[i]==null?null:Q[i].o[a[i]][1]};return{len:g('len')||2,int:g('int')||2,why:g('why')||'none'}}
+function profile(){
+ const p={},a=ans();for(const k in D)p[k]=0;
+ Q.forEach((q,i)=>{if(q.key)return;const v=a[i];const picks=q.multi?(Array.isArray(v)?v:[]):(v==null?[]:[v]);picks.forEach(j=>q.o[j]&&add(p,parse(q.o[j][1]),1))});
+ for(const id in S.list){const e=S.list[id],x=byId[id];if(!x)continue;if(e.r>0)add(p,x.v,.6);if(e.r<0)add(p,x.v,-.4)}
+ for(const k in p)p[k]=Math.max(0,p[k]);return p}
+const norm=v=>Math.sqrt(Object.values(v).reduce((s,n)=>s+n*n,0))||1;
+function rank(){
+ const p=profile(),st=settings(),pn=norm(p);
+ return A.map(x=>{
+  let dot=0;for(const k in x.v)dot+=(p[k]||0)*x.v[k];
+  const cos=dot/(pn*norm(x.v));let pen=1;
+  if(x.int>st.int)pen*=x.int-st.int>=2?.3:.6;
+  if(x.len>st.len)pen*=Math.max(.4,1-.18*(x.len-st.len));
+  const s=cos*pen;
+  const top=Object.keys(x.v).filter(k=>p[k]>0).sort((a,b)=>p[b]*x.v[b]-p[a]*x.v[a]).slice(0,2);
+  return{x,s,pct:Math.round(Math.min(99,30+69*s)),top,fits:x.len<=st.len&&x.int<=st.int}
+ }).sort((a,b)=>b.s-a.s)}
+
+function poster(x){const k=Object.keys(x.v).sort((a,b)=>x.v[b]-x.v[a])[0];return `<div class="post" style="--c:${COL[k]};--t:${DARKTXT.includes(k)?'#1b1416':'#fff'}"><span>${x.fmt} · ${x.y}</span><b>${x.t}</b></div>`}
+function acts(x){const e=S.list[x.id];
+ if(!e)return `<button data-add="${x.id}">Add to my list</button>`;
+ return `<button data-seen="${x.id}" class="${e.s==='seen'?'on':''}" aria-pressed="${e.s==='seen'}">Watched</button><button data-rate="${x.id}" data-v="1" class="${e.r>0?'on':''}" aria-pressed="${e.r>0}">Loved it</button><button data-rate="${x.id}" data-v="-1" class="${e.r<0?'on':''}" aria-pressed="${e.r<0}">Not for me</button><button data-del="${x.id}">Remove</button>`}
+function card(x,r){
+ return `<article class="card">${poster(x)}<div class="cb">${r?`<p class="pct">${r.pct}% match</p>`:''}<p>${x.why}</p><p class="like">If you liked ${x.like}</p>${r&&r.top.length?`<p class="rsn">For your love of ${r.top.map(k=>WHY[k]).join(' and ')}.</p>`:''}${x.note?`<p class="note">Heads-up: ${x.note}</p>`:'<p class="note">Suitable for most ages</p>'}<div class="acts">${acts(x)}</div></div></article>`}
+
+function renderQuiz(){
+ const el=$('quiz');
+ if(done()){const st=settings();
+  el.innerHTML=`<div class="prog"><span>All ${Q.length} answered</span><i><b style="width:100%"></b></i></div><p class="qt">Your matches are ready.</p><p>Ranked for ${LEN[st.len]} or shorter, ${['','gentle','medium','any'][st.int]} intensity.</p><div class="qnav"><a class="pri" href="#match" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;text-decoration:none;font-weight:700">See my matches</a><button class="ghost" id="retake">Retake the quiz</button></div>`;return}
+ const i=S.step,q=Q[i],a=S.answers[i];
+ const on=j=>q.multi?(Array.isArray(a)&&a.includes(j)):a===j;
+ el.innerHTML=`<div class="prog"><span>Question ${i+1} of ${Q.length}</span><i><b style="width:${i/Q.length*100}%"></b></i></div><p class="qt" id="qt">${q.q}</p><div class="opts${q.multi?' multi':''}" role="group" aria-labelledby="qt">${q.o.map((o,j)=>`<button class="opt" id="o${i}-${j}" data-opt="${j}" aria-pressed="${on(j)}">${o[0]}</button>`).join('')}</div><div class="qnav">${i?'<button class="ghost" id="back">Back</button>':''}${q.multi?`<button class="pri" id="next">${Array.isArray(a)&&a.length?'Next':'None of these, next'}</button>`:''}</div>`}
+
+function renderMatch(){
+ const r=rank(),p=profile(),st=settings(),real=done();
+ const t=TIP[st.why];
+ $('mintro').innerHTML=`${real?'':'<span class="tag">Sample matches: take the quiz to make them yours</span>'}<h2>${real?'Matched to you':'Popular first picks'}</h2><p class="lead">${real?`Picked for ${LEN[st.len]} or shorter and ${['','gentle','some','any'][st.int]} intensity. Rate what you watch and these update.`:'These come from an example set of answers. Your own answers re-rank all 39 titles.'}</p>${real?`<div class="tip"><b>${t[0]}</b>${t[1]}</div>`:''}`;
+ const mx=Math.max(1,...Object.values(p));
+ const ks=Object.keys(D).sort((a,b)=>p[b]-p[a]).slice(0,6);
+ $('bars').innerHTML=`<h3>Your taste profile</h3>${ks.map(k=>`<div class="bar"><span>${D[k]}</span><i><b style="width:${p[k]/mx*100}%;background:${COL[k]}"></b></i></div>`).join('')}`;
+ const ok=r.filter(o=>o.x.int<=st.int&&S.list[o.x.id]?.s!=='seen');
+ const used=new Set();const pick=f=>{const o=ok.find(o=>f(o.x)&&!used.has(o.x.id));if(o)used.add(o.x.id);return o};
+ const steps=[['Tonight',pick(x=>x.len===1),'One sitting, no commitment'],['This weekend',pick(x=>x.len===2),'A short series with a real ending'],['When you\'re hooked',pick(x=>x.len>=3),'Your first full season']];
+ $('path').innerHTML=steps.map(([w,o,s])=>o?`<div><small>${w}</small><b>${o.x.t}</b><span>${s} · ${o.x.fmt}</span></div>`:'').join('');
+ $('top').innerHTML=r.filter(o=>S.list[o.x.id]?.s!=='seen').slice(0,8).map(o=>card(o.x,o)).join('');
+}
+
+function filt(){
+ const s=($('q').value||'').trim().toLowerCase(),f=S.f;
+ return A.filter(x=>(!s||(x.t+' '+x.like+' '+x.why).toLowerCase().includes(s))&&(f==='all'||(f==='film'&&x.len===1)||(f==='short'&&x.len===2)||(f==='gentle'&&x.int===1)||((x.v[f]||0)>=2)))}
+function renderBrowse(){
+ $('chips').innerHTML=CHIPS.map(([k,l])=>`<button class="chip" id="c-${k}" data-chip="${k}" aria-pressed="${S.f===k}">${l}</button>`).join('');
+ const rm=Object.fromEntries(rank().map(o=>[o.x.id,o]));const L=filt();
+ $('all').innerHTML=L.length?L.map(x=>card(x,done()?rm[x.id]:null)).join(''):'<p class="empty">Nothing matches that search. Try another title or mood.</p>'}
+function renderList(){
+ const ids=Object.keys(S.list).filter(id=>byId[id]);
+ const seen=ids.filter(id=>S.list[id].s==='seen').length,loved=ids.filter(id=>S.list[id].r>0).length;
+ $('stats').innerHTML=`<div><span class="big">${ids.length-seen}</span>to watch</div><div><span class="big">${seen}</span>watched</div><div><span class="big">${loved}</span>loved</div>`;
+ $('list').innerHTML=ids.length?`<div class="grid">${ids.sort((a,b)=>(S.list[a].s==='seen')-(S.list[b].s==='seen')).map(id=>card(byId[id])).join('')}</div>`:'<div class="empty"><p><b>Your list is empty.</b></p><p>Add a pick from your matches. After you watch it, mark Loved it or Not for me and your matches will shift.</p><a href="#match">Go to my matches</a></div>'}
+function renderAll(){renderQuiz();renderMatch();renderBrowse();renderList()}
+function commit(){save();renderAll()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.opt!=null){const j=+b.dataset.opt,i=S.step,q=Q[i];
+  if(q.multi){let a=Array.isArray(S.answers[i])?S.answers[i]:[];a=a.includes(j)?a.filter(n=>n!==j):[...a,j];S.answers[i]=a;save();renderQuiz();$('o'+i+'-'+j)?.focus();return}
+  S.answers[i]=j;S.step++;commit();
+  if(done())$('match').scrollIntoView();else $('o'+S.step+'-0')?.focus();return}
+ if(b.id==='next'){if(!Array.isArray(S.answers[S.step]))S.answers[S.step]=[];S.step++;commit();if(done())$('match').scrollIntoView();else $('o'+S.step+'-0')?.focus();return}
+ if(b.id==='back'){S.step=Math.max(0,S.step-1);save();renderQuiz();return}
+ if(b.id==='retake'){S.step=0;S.answers=[];commit();$('quiz').scrollIntoView();return}
+ const id=b.dataset.add||b.dataset.seen||b.dataset.rate||b.dataset.del;if(!id)return;
+ if(b.dataset.add)S.list[id]={s:'want',r:0};
+ if(b.dataset.seen)S.list[id].s=S.list[id].s==='seen'?'want':'seen';
+ if(b.dataset.rate){const v=+b.dataset.v,e2=S.list[id];e2.r=e2.r===v?0:v;e2.s='seen'}
+ if(b.dataset.del)delete S.list[id];
+ commit()});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(c){S.f=c.dataset.chip;save();renderBrowse();$('c-'+S.f)?.focus()}});
+$('q').addEventListener('input',renderBrowse);
+addEventListener('claude:export',e=>e.detail.setRows('#all',A.map(x=>({Title:x.t,Year:x.y,Format:x.fmt,About:x.why,'If you liked':x.like,'Heads-up':x.note||'None','On my list':S.list[x.id]?(S.list[x.id].s==='seen'?'Watched':'To watch')+(S.list[x.id].r>0?', loved':S.list[x.id].r<0?', not for me':''):''}))));
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>S);
+const start=d=>{if(d&&typeof d==='object'&&Array.isArray(d.answers))S=Object.assign(S,d);renderAll()};
+if(h?.ready)h.ready(start);else start(h?.data??{});
+}
+</script>
+</body>
+</html>
